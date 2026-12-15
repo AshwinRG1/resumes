@@ -1,0 +1,123 @@
+%-------------------------------------------------------------------------------
+% Ashwin Guda - Resume (December 2026)
+% Tailored: Snap Software Engineer Intern, Summer 2027 (H127SWEI)
+%-------------------------------------------------------------------------------
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage[top=0.4in,bottom=0.4in,left=0.5in,right=0.5in]{geometry}
+% ATS safety: vector Type 1 fonts, Unicode glyph mapping, no ligatures
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[protrusion=false,expansion=false]{microtype}
+\DisableLigatures[f]{encoding = *, family = *}
+\usepackage[utf8]{inputenc}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{textcomp}
+\usepackage{bm}
+
+\hypersetup{
+    colorlinks=true,
+    urlcolor=black,
+    linkcolor=black,
+    pdftitle={Ashwin Guda Resume},
+    pdfauthor={Ashwin Guda}
+}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\raggedbottom
+\raggedright
+
+\titleformat{\section}
+  {\normalfont\large\bfseries\uppercase}
+  {}{0em}{}[\vspace{-6pt}\rule{\textwidth}{0.8pt}]
+\titlespacing*{\section}{0pt}{4pt}{2pt}
+
+\newcommand{\headerrow}[2]{#1\hfill #2\\}
+
+\newcommand{\entry}[4]{%
+  \headerrow{\textbf{#1}}{#2}%
+  \headerrow{\textit{#3}}{#4}%
+}
+
+% #1 project name, #2 technologies
+\newcommand{\project}[2]{%
+  \textbf{#1} \textbar{} \textit{#2}\\
+}
+
+\newenvironment{bullets}
+  {\begin{itemize}[leftmargin=*,labelsep=0.5em,topsep=1pt,itemsep=0pt,parsep=0pt]}
+  {\end{itemize}\vspace{1pt}}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Ashwin Guda}\\[3pt]
+  (215)-578-7053 \textbar{} \href{mailto:ashwinrguda@gmail.com}{ashwinrguda@gmail.com} \textbar{}
+  \href{https://linkedin.com/in/arguda/}{linkedin.com/in/arguda/} \textbar{}
+  \href{https://github.com/AshwinRG1}{github.com/AshwinRG1}
+\end{center}
+
+\section{Education}
+
+\headerrow{\textbf{University of Florida, Herbert Wertheim College of Engineering}}{Gainesville, FL}
+\headerrow{\textit{Bachelor of Science in Computer Science, Minor in Economics, GPA: 3.6, Dean\textquotesingle{}s List}}{Aug 2024 - May 2028}
+\textbf{Relevant Coursework:} Data Structures and Algorithms, Operating Systems, Software Engineering, Computer Networking, Computer Organization, Programming Language Concepts, Internet Storage Systems\\
+\textbf{Involvements:} UF Association of Computing Machinery, UF Club Rock Climbing
+
+\section{Certifications and Skills}
+
+\textbf{Certifications:} University of Florida AI Fundamentals Certificate\\
+\textbf{Languages:} C++, Python, Go, SQL, C, JavaScript, HTML, CSS\\
+\textbf{AI Tools:} PyTorch, Ultralytics YOLO, LangChain, Gemini, RAG, ChromaDB, Claude Code\\
+\textbf{Tools/Frameworks:} Git, GitHub Actions CI/CD, Docker, Linux, CMake, pytest, FastAPI, Flask, REST APIs, AWS
+
+\section{Experience}
+
+\entry{Affinity Solutions}{New York City, NY}
+      {Financial Institutions Analytics Intern}{Jun 2026 - Aug 2026}
+\begin{bullets}
+  \item Wrote the \textbf{technical spec} for a new audience segmentation feature, defining the \textbf{SQL} aggregation logic and queries behind its insights dashboard, improving engineering workflows by \textbf{80\%}
+  \item Documented an \textbf{offer syndication pipeline} (\textbf{Redshift}, \textbf{Python}, validation rules), improving onboarding by \textbf{50\%}
+  \item Audited \textbf{Redshift} tables built by \textbf{Airflow} DAGs against spec, fixing mismatches to raise \textbf{data accuracy} by \textbf{25\%}
+  \item Wrote \textbf{test cases} and seeded pre-production \textbf{SQL} tables to check \textbf{Python ETL} output before release
+\end{bullets}
+
+\entry{cSigma Finance}{New York City, NY}
+      {Summer Intern}{Jun 2025 - Aug 2025}
+\begin{bullets}
+  \item Analyzed company \textbf{credit tapes} in \textbf{Excel} to calculate liquidity and counterparty risk premiums
+  \item Authored a \textbf{white paper} on improving the accuracy of liquidity premium calculations in the firm\textquotesingle{}s credit model by \textbf{30\%}
+\end{bullets}
+
+\section{Projects}
+
+\project{Resale Market Intelligence Engine}{C++17, libcurl, nlohmann/json, CMake, eBay Browse API, OAuth 2.0}
+\begin{bullets}
+  \item Built a multithreaded \textbf{C++17} pipeline that ranks \textbf{resale opportunities} from sold eBay listings, using a custom \textbf{thread pool} to fetch listings across product categories in parallel
+  \item Wrapped \textbf{libcurl} in an \textbf{RAII} HTTP client that reuses connections and separates network errors from HTTP failures
+  \item Wrote a \textbf{mutex-protected aggregator} that computes mean, median, standard deviation, fee-adjusted net revenue, and a \textbf{resale score} per category to rank arbitrage opportunities
+  \item Built thread-safe \textbf{OAuth 2.0 token caching} with an expiry margin, refreshing under a single lock so only one worker requests a new token when it expires
+\end{bullets}
+
+\project{Sandboxed RAG Agent}{Python, Go, LangChain, Gemini, ChromaDB, Docker, gVisor, pytest}
+\begin{bullets}
+  \item Built a \textbf{Python} coding agent with \textbf{LangChain} and \textbf{Gemini} that searches a repo\textquotesingle{}s code and docs in \textbf{ChromaDB}, runs its tests, and edits source files to fix failing tests
+  \item Designed a \textbf{policy layer} that checks every tool call before the agent acts, blocking edits outside the repo or to test files and logging each decision
+  \item Developed an \textbf{attack suite} of poisoned READMEs and code comments to measure how often \textbf{prompt injection} succeeds with and without sandboxing and tool call checks
+  \item Built a \textbf{Go} service that runs tests in single-use \textbf{gVisor} containers with no network, a read-only filesystem, and memory, CPU, and time limits
+\end{bullets}
+
+\project{Iris}{Python, PyTorch, Ultralytics YOLO26, Albumentations, Roboflow, Meta Wearables Device Access Toolkit}
+\begin{bullets}
+  \item Fine-tuned a pretrained \textbf{YOLO26s} detector with \textbf{transfer learning} on \textbf{34,482} annotated boxes from rubble, flood, and drowning scenes, raising test mAP50 from \textbf{32.5\%} to \textbf{57.9\%} over the stock model
+  \item Audited 3 merged \textbf{Roboflow} datasets and found a \textbf{class-mapping bug} that silently dropped \textbf{92\%} of boxes, then fixed the merge script and retrained on the full dataset
+  \item Built a \textbf{storm augmentation pipeline} with \textbf{Albumentations} (rain, fog, motion blur, darkness), expanding \textbf{5,714} images to \textbf{12,062} and raising test mAP50 to \textbf{64.6\%}
+  \item Set a \textbf{0.15} confidence threshold using recall-weighted \textbf{F2} scores so partially buried people are not missed, and verified \textbf{zero train/test leakage} with \textbf{SHA-256} hashing across \textbf{8,155} images
+\end{bullets}
+
+\end{document}

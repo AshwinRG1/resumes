@@ -72,16 +72,16 @@
 \section{Certifications and Skills}
 
 \textbf{Certifications:} University of Florida AI Fundamentals Certificate\\
-\textbf{Languages:} Python, SQL, Go, C++, C\\
+\textbf{Languages:} Python, Rust, Go, SQL, C++, C, JavaScript, HTML, CSS\\
 \textbf{AI Tools:} Claude Code, Agentic Development, LLM Tool Calling, MCP, LangChain, Gemini, RAG, ChromaDB, PyTorch\\
-\textbf{Tools/Frameworks:} Git, GitHub Actions CI/CD, Docker, Linux, pytest, FastAPI, Flask, REST APIs, AWS, Vercel
+\textbf{Tools/Frameworks:} gRPC, Protocol Buffers, Tokio, Git, GitHub Actions CI/CD, Docker, Linux, FastAPI, REST APIs
 
 \section{Experience}
 
 \entry{Affinity Solutions}{New York City, NY}
       {Financial Institutions Analytics Intern}{Jun 2026 - Aug 2026}
 \begin{bullets}
-  \item Wrote the \textbf{technical spec} for a new audience segmentation feature, defining the \textbf{SQL} aggregation logic and queries behind its insights dashboard, improving engineering workflows by \textbf{80\%}
+  \item Wrote the \textbf{spec} and \textbf{SQL} logic for an audience segmentation dashboard, improving engineering workflows by \textbf{80\%}
   \item Documented an \textbf{offer syndication pipeline} (\textbf{Redshift}, \textbf{Python}, validation rules), improving onboarding by \textbf{50\%}
   \item Audited \textbf{Redshift} tables built by \textbf{Airflow} DAGs against spec, fixing mismatches to raise \textbf{data accuracy} by \textbf{25\%}
   \item Wrote \textbf{test cases} and seeded pre-production \textbf{SQL} tables to check \textbf{Python ETL} output before release
@@ -104,13 +104,12 @@
   \item Built a \textbf{Go} service that runs tests in single-use \textbf{gVisor} containers with no network, a read-only filesystem, and memory, CPU, and time limits
 \end{bullets}
 
-\project{Ontology-Based Code Linter MCP}{Python, RDFLib, SPARQL, SHACL, FastMCP, Ruff, GitHub Actions, pytest}
+\project{A2A Triage Router}{Rust, Tonic, gRPC, Protocol Buffers, Tokio, Cargo}
 \begin{bullets}
-  \item Built a \textbf{FastMCP} server so \textbf{AI coding agents} can check which docs an edit will affect, with \textbf{Ruff} findings mapped in
-  \item Built a \textbf{Python} linter that finds docs left out of date by code changes, parsing source with the \textbf{ast} module and Markdown docs by heading into an \textbf{RDF knowledge graph} of functions, doc sections, and the links between them
-  \item Wrote \textbf{SPARQL} queries that compare two commits to flag doc sections made stale by function signature changes
-  \item Designed \textbf{stable symbol IDs} that survive code edits and \textbf{SHACL} shapes that validate every extracted triple
-  \item Wrote a \textbf{requirements spec} of competency questions, each run as an automated test in \textbf{GitHub Actions} CI
+  \item Built a \textbf{Rust} front door agent with \textbf{Tonic} and \textbf{gRPC} that classifies incoming support requests and delegates each one to a billing, tech support, or legal domain agent
+  \item Designed a shared \textbf{Protocol Buffers} contract and \textbf{Cargo} workspace where one crate generates the server and client code used by every agent, so all agents expose the same SendMessage and GetTask API
+  \item Built a single domain agent binary that runs as any specialist through command-line flags, allowing multiple agents to run side by side on separate ports
+  \item Built \textbf{async task tracking} and an \textbf{LLM classifier} with keyword fallback, measuring routing accuracy and latency across labeled requests
 \end{bullets}
 
 \project{Iris}{Python, PyTorch, Ultralytics YOLO26, Albumentations, Roboflow, Meta Wearables Device Access Toolkit}

@@ -72,8 +72,8 @@
 \section{Certifications and Skills}
 
 \textbf{Certifications:} University of Florida AI Fundamentals Certificate\\
-\textbf{Languages:} Python, C++, C, Go, SQL, JavaScript, HTML, CSS\\
-\textbf{Tools/Frameworks:} pytest, Linux, Git, GitHub Actions CI/CD, Docker, gVisor, CMake, libcurl, REST APIs, AWS\\
+\textbf{Languages:} Python, C++, C, Rust, Go, SQL, JavaScript, HTML, CSS\\
+\textbf{Tools/Frameworks:} pytest, Linux, Git, GitHub Actions CI/CD, Docker, gRPC, Protocol Buffers, Tokio, CMake, libcurl\\
 \textbf{AI Tools:} PyTorch, LangChain, Gemini, ChromaDB, RAG, LLM Tool Calling, Claude Code
 
 \section{Experience}
@@ -104,21 +104,20 @@
   \item Developed an \textbf{attack suite} of poisoned READMEs and code comments to measure how often \textbf{prompt injection} succeeds with and without sandboxing and tool call checks
 \end{bullets}
 
+\project{A2A Triage Router}{Rust, Tonic, gRPC, Protocol Buffers, Tokio, Cargo}
+\begin{bullets}
+  \item Built a \textbf{Rust} front door agent with \textbf{Tonic} and \textbf{gRPC} that classifies incoming support requests and delegates each one to a billing, tech support, or legal domain agent
+  \item Designed a shared \textbf{Protocol Buffers} contract and \textbf{Cargo} workspace where one crate generates the server and client code used by every agent, so all agents expose the same SendMessage and GetTask API
+  \item Built a single domain agent binary that runs as any specialist through command-line flags, allowing multiple agents to run side by side on separate ports
+  \item Built \textbf{async task tracking} and an \textbf{LLM classifier} with keyword fallback, measuring routing accuracy and latency across labeled requests
+\end{bullets}
+
 \project{Resale Market Intelligence Engine}{C++17, libcurl, nlohmann/json, CMake, eBay Browse API, OAuth 2.0}
 \begin{bullets}
   \item Built a multithreaded \textbf{C++17} pipeline that ranks \textbf{resale opportunities} from sold eBay listings, using a custom \textbf{thread pool} to fetch listings across product categories in parallel
   \item Wrapped \textbf{libcurl} in an \textbf{RAII} HTTP client that reuses connections and separates network errors from HTTP failures
   \item Wrote a \textbf{mutex-protected aggregator} that computes mean, median, standard deviation, fee-adjusted net revenue, and a \textbf{resale score} per category to rank arbitrage opportunities
   \item Built thread-safe \textbf{OAuth 2.0 token caching} with an expiry margin, refreshing under a single lock so only one worker requests a new token when it expires
-\end{bullets}
-
-\project{Ontology-Based Code Linter MCP}{Python, RDFLib, SPARQL, SHACL, FastMCP, Ruff, GitHub Actions, pytest}
-\begin{bullets}
-  \item Built a \textbf{Python} linter that catches documentation left out of date by code changes, parsing source with the \textbf{ast} module and Markdown docs by heading into an \textbf{RDF knowledge graph} of functions, doc sections, and the links between them
-  \item Wrote \textbf{SPARQL} queries that diff two commits as named graphs to flag docs made stale by function signature changes
-  \item Designed \textbf{stable symbol IDs} that survive code edits and \textbf{SHACL} shapes that validate every extracted triple
-  \item Built a \textbf{FastMCP} server that lets \textbf{AI coding agents} look up which docs an edit will affect before making it, with \textbf{Ruff} findings mapped into the graph after
-  \item Wrote a \textbf{requirements spec} of competency questions, each run as an automated test in \textbf{GitHub Actions} CI
 \end{bullets}
 
 \end{document}

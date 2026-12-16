@@ -100,6 +100,7 @@
 \begin{bullets}
   \item Built a \textbf{Python} coding agent with \textbf{LangChain} and \textbf{Gemini} that searches a repo\textquotesingle{}s code and docs in \textbf{ChromaDB}, runs its tests, and edits source files to fix failing tests
   \item Designed a \textbf{policy layer} that checks every tool call before the agent acts, blocking edits outside the repo or to test files and logging each decision
+  \item Developed an \textbf{attack suite} of poisoned READMEs and code comments to measure how often \textbf{prompt injection} succeeds with and without sandboxing and tool call checks
   \item Built a \textbf{Go} service that runs tests in single-use \textbf{gVisor} containers with no network, a read-only filesystem, and memory, CPU, and time limits
 \end{bullets}
 
@@ -108,19 +109,14 @@
   \item Fine-tuned a pretrained \textbf{YOLO26s} detector with \textbf{transfer learning} on \textbf{34,482} annotated boxes from rubble, flood, and drowning scenes, raising test mAP50 from \textbf{32.5\%} to \textbf{57.9\%} over the stock model
   \item Audited 3 merged \textbf{Roboflow} datasets and found a \textbf{class-mapping bug} that silently dropped \textbf{92\%} of boxes, then fixed the merge script and retrained on the full dataset
   \item Built a \textbf{storm augmentation pipeline} with \textbf{Albumentations} (rain, fog, motion blur, darkness), expanding \textbf{5,714} images to \textbf{12,062} and raising test mAP50 to \textbf{64.6\%}
-\end{bullets}
-
-\project{High School Robotics Team}{Java, WPILib, PathPlanner, PID Control, CAN Bus}
-\begin{bullets}
-  \item Served as \textbf{programming lead}, writing the robot\textquotesingle{}s control code in \textbf{Java} with \textbf{WPILib}
-  \item Used \textbf{PathPlanner} and \textbf{PID control} to plan and follow autonomous driving paths
-  \item Programmed robot hardware over the \textbf{CAN bus}
+  \item Set a \textbf{0.15} confidence threshold using recall-weighted \textbf{F2} scores so partially buried people are not missed, and verified \textbf{zero train/test leakage} with \textbf{SHA-256} hashing across \textbf{8,155} images
 \end{bullets}
 
 \project{A2A Triage Router}{Rust, Tonic, gRPC, Protocol Buffers, Tokio, Cargo}
 \begin{bullets}
   \item Built a \textbf{Rust} front door agent with \textbf{Tonic} and \textbf{gRPC} that classifies incoming support requests and delegates each one to a billing, tech support, or legal domain agent
   \item Designed a shared \textbf{Protocol Buffers} contract and \textbf{Cargo} workspace where one crate generates the server and client code used by every agent, so all agents expose the same SendMessage and GetTask API
+  \item Built a single domain agent binary that runs as any specialist through command-line flags, allowing multiple agents to run side by side on separate ports
   \item Built \textbf{async task tracking} and an \textbf{LLM classifier} with keyword fallback, measuring routing accuracy and latency across labeled requests
 \end{bullets}
 

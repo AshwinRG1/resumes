@@ -1,0 +1,123 @@
+%-------------------------------------------------------------------------------
+% Ashwin Guda - Resume (December 2026)
+% Tailored: Air Space Intelligence (ASI) Software Engineer Intern, Summer 2027 (Boston)
+%-------------------------------------------------------------------------------
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage[top=0.4in,bottom=0.4in,left=0.5in,right=0.5in]{geometry}
+% ATS safety: vector Type 1 fonts, Unicode glyph mapping, no ligatures
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[protrusion=false,expansion=false]{microtype}
+\DisableLigatures[f]{encoding = *, family = *}
+\usepackage[utf8]{inputenc}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{textcomp}
+\usepackage{bm}
+
+\hypersetup{
+    colorlinks=true,
+    urlcolor=black,
+    linkcolor=black,
+    pdftitle={Ashwin Guda Resume},
+    pdfauthor={Ashwin Guda}
+}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\raggedbottom
+\raggedright
+
+\titleformat{\section}
+  {\normalfont\large\bfseries\uppercase}
+  {}{0em}{}[\vspace{-6pt}\rule{\textwidth}{0.8pt}]
+\titlespacing*{\section}{0pt}{4pt}{2pt}
+
+\newcommand{\headerrow}[2]{#1\hfill #2\\}
+
+\newcommand{\entry}[4]{%
+  \headerrow{\textbf{#1}}{#2}%
+  \headerrow{\textit{#3}}{#4}%
+}
+
+% #1 project name, #2 technologies
+\newcommand{\project}[2]{%
+  \textbf{#1} \textbar{} \textit{#2}\\
+}
+
+\newenvironment{bullets}
+  {\begin{itemize}[leftmargin=*,labelsep=0.5em,topsep=1pt,itemsep=0pt,parsep=0pt]}
+  {\end{itemize}\vspace{1pt}}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Ashwin Guda}\\[3pt]
+  (215)-578-7053 \textbar{} \href{mailto:ashwinrguda@gmail.com}{ashwinrguda@gmail.com} \textbar{}
+  \href{https://linkedin.com/in/arguda/}{linkedin.com/in/arguda/} \textbar{}
+  \href{https://github.com/AshwinRG1}{github.com/AshwinRG1}
+\end{center}
+
+\section{Education}
+
+\headerrow{\textbf{University of Florida, Herbert Wertheim College of Engineering}}{Gainesville, FL}
+\headerrow{\textit{Bachelor of Science in Computer Science, Minor in Economics, GPA: 3.6, Dean\textquotesingle{}s List}}{Aug 2024 - May 2028}
+\textbf{Relevant Coursework:} Data Structures and Algorithms, Information and Databases, Internet Storage Systems, Operating Systems, Computer Networking, Software Engineering, Natural Language Processing\\
+\textbf{Involvements:} UF Association of Computing Machinery, UF Club Rock Climbing
+
+\section{Certifications and Skills}
+
+\textbf{Certifications:} University of Florida AI Fundamentals Certificate, Google Data Analytics Career Certificate\\
+\textbf{Languages:} Rust, Python, C++, Go, SQL, C, JavaScript, HTML, CSS\\
+\textbf{Tools/Frameworks:} gRPC, Protocol Buffers, Tokio, Docker, AWS (Redshift), Linux, Git, GitHub Actions CI/CD, CMake\\
+\textbf{AI Tools:} PyTorch, Ultralytics YOLO, Albumentations, Roboflow, LangChain, Gemini, Claude Code
+
+\section{Experience}
+
+\entry{Affinity Solutions}{New York City, NY}
+      {Financial Institutions Analytics Intern}{Jun 2026 - Aug 2026}
+\begin{bullets}
+  \item Audited \textbf{Redshift} tables built by \textbf{Airflow} DAGs against spec, fixing mismatches to raise \textbf{data accuracy} by \textbf{25\%}
+  \item Wrote the \textbf{technical spec} for a new audience segmentation feature, defining the \textbf{SQL} aggregation logic and queries behind its insights dashboard, improving engineering workflows by \textbf{80\%}
+  \item Wrote \textbf{test cases} and seeded pre-production \textbf{SQL} tables to check \textbf{Python ETL} output before release
+  \item Documented an \textbf{offer syndication pipeline} (\textbf{Redshift}, \textbf{Python}, validation rules), improving onboarding by \textbf{50\%}
+\end{bullets}
+
+\entry{cSigma Finance}{New York City, NY}
+      {Summer Intern}{Jun 2025 - Aug 2025}
+\begin{bullets}
+  \item Analyzed company \textbf{credit tapes} in \textbf{Excel} to calculate liquidity and counterparty risk premiums
+  \item Wrote a \textbf{white paper} on improving the accuracy of liquidity premium calculations in the firm\textquotesingle{}s credit model by \textbf{30\%}
+\end{bullets}
+
+\section{Projects}
+
+\project{A2A Triage Router}{Rust, Tonic, gRPC, Protocol Buffers, Tokio, Cargo}
+\begin{bullets}
+  \item Built a \textbf{Rust} front door agent with \textbf{Tonic} and \textbf{gRPC} that classifies incoming support requests and delegates each one to a billing, tech support, or legal domain agent
+  \item Designed a shared \textbf{Protocol Buffers} contract and \textbf{Cargo} workspace where one crate generates the server and client code used by every agent, so all agents expose the same SendMessage and GetTask API
+  \item Built a single domain agent binary that runs as any specialist through command-line flags, allowing multiple agents to run side by side on separate ports
+  \item Built \textbf{async task tracking} and an \textbf{LLM classifier} with keyword fallback, measuring routing accuracy and latency across labeled requests
+\end{bullets}
+
+\project{Iris}{Python, PyTorch, Ultralytics YOLO26, Albumentations, Roboflow, Meta Wearables Device Access Toolkit}
+\begin{bullets}
+  \item Fine-tuned a pretrained \textbf{YOLO26s} detector with \textbf{transfer learning} on \textbf{34,482} annotated boxes from rubble, flood, and drowning scenes, raising test mAP50 from \textbf{32.5\%} to \textbf{57.9\%} over the stock model
+  \item Audited 3 merged \textbf{Roboflow} datasets and found a \textbf{class-mapping bug} that silently dropped \textbf{92\%} of boxes, then fixed the merge script and retrained on the full dataset
+  \item Built a \textbf{storm augmentation pipeline} with \textbf{Albumentations} (rain, fog, motion blur, darkness), expanding \textbf{5,714} images to \textbf{12,062} and raising test mAP50 to \textbf{64.6\%}
+  \item Set a \textbf{0.15} confidence threshold using recall-weighted \textbf{F2} scores so partially buried people are not missed, and verified \textbf{zero train/test leakage} with \textbf{SHA-256} hashing across \textbf{8,155} images
+\end{bullets}
+
+\project{Resale Market Intelligence Engine}{C++17, libcurl, nlohmann/json, CMake, eBay Browse API, OAuth 2.0}
+\begin{bullets}
+  \item Built a multithreaded \textbf{C++17} pipeline that ranks \textbf{resale opportunities} from sold eBay listings, using a custom \textbf{thread pool} to fetch listings across product categories in parallel
+  \item Wrapped \textbf{libcurl} in an \textbf{RAII} HTTP client that reuses a persistent handle for \textbf{TCP/TLS connection reuse} and separates transport errors from HTTP status failures
+  \item Wrote a \textbf{mutex-protected aggregator} that computes mean, median, standard deviation, fee-adjusted net revenue, and a \textbf{resale score} per category to rank arbitrage opportunities
+  \item Built thread-safe \textbf{OAuth 2.0 token caching} with an expiry margin, refreshing under a single lock so only one worker requests a new token when it expires
+\end{bullets}
+
+\end{document}

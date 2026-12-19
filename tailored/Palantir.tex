@@ -64,22 +64,22 @@
 
 \section{Education}
 
-\headerrow{\textbf{University of Florida, Herbert Wertheim College of Engineering}}{Gainesville, FL}
-\headerrow{\textit{Bachelor of Science in Computer Science, Minor in Economics, GPA: 3.6, Dean\textquotesingle{}s List}}{Aug 2024 - May 2028}
-\textbf{Relevant Coursework:} Data Structures and Algorithms, Information and Databases, Software Engineering, Internet Storage Systems, Natural Language Processing, Operating Systems, Computer Networking\\
-\textbf{Involvements:} UF Association of Computing Machinery, UF Club Rock Climbing
+\headerrow{\textbf{University of Florida, College of Engineering} \textbar{} GPA: 3.6}{Expected May 2028}
+\headerrow{\textit{Bachelor of Science in Computer Science, Minor in Economics, Dean\textquotesingle{}s List}}{Gainesville, FL}
+\textbf{Relevant Coursework:} Data Structures and Algorithms, Information and Databases, Software Engineering, Internet Storage Systems, Natural Language Processing, Operating Systems, Computer Networking
 
 \section{Certifications and Skills}
 
 \textbf{Certifications:} University of Florida AI Fundamentals Certificate, Google Data Analytics Career Certificate\\
-\textbf{Languages:} Python, C++, JavaScript, SQL, Go, Rust, C, HTML, CSS\\
+\textbf{Involvements:} UF ACM, Computing Student Union, Society of South Asian Engineers, UF Club Rock Climbing\\
+\textbf{Languages:} Python, Go, Rust, C++, JavaScript, SQL, C, HTML, CSS\\
 \textbf{Tools/Frameworks:} Knowledge Graphs, Ontology Engineering, RDF, SPARQL, SHACL, AWS (Redshift), Snowflake\\
 \textbf{AI Tools:} LLM Tool Calling, Agentic Development, Claude Code, LangChain, Gemini, RAG, ChromaDB
 
 \section{Experience}
 
 \entry{Affinity Solutions}{New York City, NY}
-      {Financial Institutions Analytics Intern}{Jun 2026 - Aug 2026}
+      {Financial Institutions Analytics Intern (Data Engineering)}{Jun 2026 - Aug 2026}
 \begin{bullets}
   \item Wrote the \textbf{technical spec} for a new audience segmentation feature, defining the \textbf{SQL} aggregation logic and queries behind its insights dashboard, improving engineering workflows by \textbf{80\%}
   \item Documented an \textbf{offer syndication pipeline} (\textbf{Redshift}, \textbf{Python}, validation rules), improving onboarding by \textbf{50\%}
@@ -98,27 +98,32 @@
 
 \project{Ontology-Based Code Linter MCP}{Python, RDFLib, SPARQL, SHACL, OWL/RDFS, FastMCP, GitHub Actions}
 \begin{bullets}
-  \item Built a \textbf{Python} linter that catches documentation left out of date by code changes, parsing source with the \textbf{ast} module and Markdown docs by heading into an \textbf{RDF knowledge graph} of functions, doc sections, and the links between them under an \textbf{OWL/RDFS} schema
-  \item Wrote \textbf{SPARQL} queries that diff two commits as named graphs to flag docs made stale by function signature changes
-  \item Designed \textbf{stable symbol IDs} that survive code edits and \textbf{SHACL} shapes that validate every extracted triple
-  \item Built a \textbf{FastMCP} server that lets \textbf{AI coding agents} look up which docs an edit will affect before making it, with \textbf{Ruff} findings mapped into the graph after
-  \item Wrote a \textbf{requirements spec} of competency questions, each run as an automated test in \textbf{GitHub Actions} CI
+  \item Built a \textbf{Python} linter that parses code with \textbf{ast} and Markdown docs by heading into an \textbf{RDF knowledge graph} under an \textbf{OWL/RDFS} schema, catching documentation left stale by code changes
+  \item Wrote \textbf{SPARQL} queries that diff two commits as named graphs to flag docs made stale by signature changes
+  \item Designed \textbf{stable symbol IDs} that survive code edits and \textbf{SHACL} shapes that validate every extracted triple, with competency questions from a requirements spec run as automated tests in \textbf{GitHub Actions} CI
+  \item Built a \textbf{FastMCP} server so \textbf{AI coding agents} can check which docs an edit affects, with \textbf{Ruff} findings mapped in
 \end{bullets}
 
 \project{A2A Triage Router}{Rust, Tonic, gRPC, Protocol Buffers, Tokio, Cargo}
 \begin{bullets}
-  \item Built a \textbf{Rust} front door agent with \textbf{Tonic} and \textbf{gRPC} that classifies incoming support requests and delegates each one to a billing, tech support, or legal domain agent
+  \item Built a \textbf{Rust} front door agent in \textbf{Tonic} and \textbf{gRPC} that routes support requests to billing, tech, or legal agents
   \item Designed a shared \textbf{Protocol Buffers} contract and \textbf{Cargo} workspace where one crate generates the server and client code used by every agent, so all agents expose the same SendMessage and GetTask API
-  \item Built a single domain agent binary that runs as any specialist through command-line flags, allowing multiple agents to run side by side on separate ports
-  \item Built \textbf{async task tracking} and an \textbf{LLM classifier} with keyword fallback, measuring routing accuracy and latency across labeled requests
+  \item Built one domain agent binary that runs as any specialist via CLI flags, letting agents run side by side on separate ports
+  \item Built \textbf{async task tracking} and an \textbf{LLM classifier} with keyword fallback, measuring routing accuracy and latency
 \end{bullets}
 
 \project{Sandboxed RAG Agent}{Python, Go, LangChain, Gemini, ChromaDB, Docker, gVisor, pytest}
 \begin{bullets}
   \item Built a \textbf{Python} coding agent with \textbf{LangChain} and \textbf{Gemini} that searches a repo\textquotesingle{}s code and docs in \textbf{ChromaDB}, runs its tests, and edits source files to fix failing tests
   \item Designed a \textbf{policy layer} that checks each tool call, blocking edits outside the repo or to tests and logging decisions
-  \item Built a \textbf{Go} service that runs tests in single-use \textbf{gVisor} containers with no network, a read-only filesystem, and memory, CPU, and time limits
+  \item Built a \textbf{Go} service that runs tests in single-use \textbf{gVisor} containers with no network and capped memory, CPU, and time
   \item Developed an \textbf{attack suite} of poisoned READMEs and code comments to measure how often \textbf{prompt injection} succeeds with and without sandboxing and tool call checks
+\end{bullets}
+
+\project{Resale Market Intelligence Engine}{C++17, libcurl, CMake, eBay Browse API, OAuth 2.0}
+\begin{bullets}
+  \item Built a multithreaded \textbf{C++17} pipeline for a trading card resale business that pulls sold eBay listings in parallel with a custom \textbf{thread pool} and ranks \textbf{resale opportunities} after fees
+  \item Wrapped \textbf{libcurl} in an \textbf{RAII} HTTP client that reuses TCP/TLS connections and splits transport errors from HTTP failures
 \end{bullets}
 
 \end{document}

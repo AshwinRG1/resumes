@@ -106,11 +106,11 @@
 
 \project{Sandboxed RAG Agent}{Python, Go, LangChain, Gemini, ChromaDB, Docker, gVisor, pytest}
 \begin{bullets}
-  \item Built a \textbf{Python} coding agent with \textbf{LangChain} and \textbf{Gemini} that searches a repo\textquotesingle{}s code and docs in \textbf{ChromaDB}, runs its tests, and edits source files to fix bugs under a capped \textbf{tool call budget} per run
+  \item Built a \textbf{Python} coding agent with \textbf{LangChain} and \textbf{Gemini} that searches a repo\textquotesingle{}s code and docs in \textbf{ChromaDB}, runs its tests, and edits source files to fix bugs
   \item Designed a \textbf{policy layer} that checks each tool call first, blocking edits outside the repo or to tests and logging decisions
   \item Built a \textbf{Go} service that runs \textbf{concurrent} test runs in single-use \textbf{gVisor} containers with no network, a read-only filesystem, and memory, CPU, and time limits
-  \item Benchmarked \textbf{gVisor} against plain \textbf{Docker}, keeping container startup within \textbf{2\%} of Docker with a \textbf{100\%} success rate across runs
-  \item Built an \textbf{evaluation set} of real bugs from upstream fixes, keeping only the \textbf{23\%} verified to fail when planted and pass when fixed, backed by \textbf{Python} and \textbf{Go} test suites
+  \item Benchmarked \textbf{gVisor} against plain \textbf{Docker}, keeping container startup within \textbf{2\%} of Docker with a \textbf{100\%} success rate
+  \item Built an \textbf{evaluation set} of real bugs from upstream fixes, each verified to fail when planted and pass when fixed, backed by \textbf{Python} and \textbf{Go} test suites
 \end{bullets}
 
 \project{A2A Triage Router}{Rust, Tonic, gRPC, Protocol Buffers, Tokio, Cargo}

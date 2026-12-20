@@ -100,7 +100,7 @@
 \begin{bullets}
   \item Built a multithreaded \textbf{C++17} pipeline that ranks \textbf{resale opportunities} from sold eBay listings, using a custom \textbf{thread pool} to fetch listings across product categories in parallel
   \item Wrapped \textbf{libcurl} in an \textbf{RAII} HTTP client that reuses connections and separates network errors from HTTP failures
-  \item Wrote a \textbf{mutex-protected aggregator} that computes mean, median, standard deviation, fee-adjusted net revenue, and a \textbf{resale score} per category to rank arbitrage opportunities
+  \item Wrote a \textbf{mutex-protected aggregator} that turns price stats and fee-adjusted revenue into a \textbf{resale score} per category
   \item Built thread-safe \textbf{OAuth 2.0 token caching} that refreshes under one lock, so only one worker requests a new token
 \end{bullets}
 
@@ -110,16 +110,21 @@
   \item Designed a \textbf{policy layer} that checks each tool call first, blocking edits outside the repo or to tests and logging decisions
   \item Built a \textbf{Go} service that runs \textbf{concurrent} test runs in single-use \textbf{gVisor} containers with no network, a read-only filesystem, and memory, CPU, and time limits
   \item Benchmarked \textbf{gVisor} against plain \textbf{Docker}, keeping container startup within \textbf{2\%} of Docker with a \textbf{100\%} success rate
-  \item Built an \textbf{evaluation set} of real bugs from upstream fixes, each verified to fail when planted and pass when fixed, backed by \textbf{Python} and \textbf{Go} test suites
-  \item Developed an \textbf{attack suite} of poisoned READMEs and code comments to measure how often \textbf{prompt injection} succeeds with and without sandboxing and tool call checks
+  \item Built an \textbf{evaluation set} of real bugs from upstream fixes, each verified to fail when planted and pass when fixed
 \end{bullets}
 
 \project{A2A Triage Router}{Rust, Tonic, gRPC, Protocol Buffers, Tokio, Cargo}
 \begin{bullets}
   \item Built a \textbf{Rust} front door agent with \textbf{Tonic} and \textbf{gRPC} that classifies incoming support requests and delegates each one to a billing, tech support, or legal domain agent
-  \item Designed a shared \textbf{Protocol Buffers} contract and \textbf{Cargo} workspace where one crate generates the gRPC code, so every agent exposes the same SendMessage and GetTask API
-  \item Built one domain agent binary that runs as any specialist via CLI flags, letting agents run side by side on separate ports
+  \item Designed a shared \textbf{Protocol Buffers} contract in a \textbf{Cargo} workspace so every agent exposes the same gRPC API
   \item Built \textbf{async task tracking} and an \textbf{LLM classifier} with keyword fallback, measuring routing accuracy and latency
+\end{bullets}
+
+\project{Ontology-Based Code Linter MCP}{Python, RDFLib, SPARQL, SHACL, OWL/RDFS, FastMCP, GitHub Actions}
+\begin{bullets}
+  \item Built a \textbf{Python} linter that parses code with \textbf{ast} and Markdown docs by heading into an \textbf{RDF knowledge graph} under an \textbf{OWL/RDFS} schema, catching documentation left stale by code changes
+  \item Wrote \textbf{SPARQL} queries that diff two commits as named graphs to flag docs made stale by signature changes
+  \item Built a \textbf{FastMCP} server so \textbf{AI coding agents} can check which docs an edit affects, with \textbf{Ruff} findings mapped in
 \end{bullets}
 
 \end{document}
